@@ -12,7 +12,7 @@ const OG_IMAGE = {
 
 interface PageMetadataInput {
   /** 사이트 이름을 뺀 페이지 제목. 홈은 absolute 로 전체를 넘긴다 */
-  title: Metadata["title"];
+  title: NonNullable<Metadata["title"]>;
   description: string;
   path: string;
 }
@@ -27,7 +27,7 @@ export const pageMetadata = ({
   description,
   alternates: { canonical: path },
   openGraph: {
-    title: title ?? SITE_NAME,
+    title,
     description,
     url: path,
     siteName: SITE_NAME,
@@ -37,7 +37,7 @@ export const pageMetadata = ({
   },
   twitter: {
     card: "summary_large_image",
-    title: title ?? SITE_NAME,
+    title,
     description,
     images: [OG_IMAGE.url],
   },
