@@ -6,7 +6,7 @@ import { getDb } from "./config";
 
 const PREDICTIONS_DOC = () => doc(getDb(), "cache", "ai-predictions");
 
-export interface StoredPredictions {
+interface StoredPredictions {
   data: Record<string, RegionPrediction>;
   updatedAt: number;
 }

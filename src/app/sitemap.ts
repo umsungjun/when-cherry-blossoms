@@ -1,27 +1,26 @@
 import type { MetadataRoute } from "next";
 
 import { REGIONS } from "@/lib/data/regions";
-
-const BASE_URL = "https://when-cherry-blossoms.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: SITE_URL,
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/regions`,
+      url: `${SITE_URL}/regions`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/chatbot`,
+      url: `${SITE_URL}/chatbot`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.6,
@@ -30,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 16개 지역 상세 페이지
   const regionPages: MetadataRoute.Sitemap = REGIONS.map((region) => ({
-    url: `${BASE_URL}/regions/${region.id}`,
+    url: `${SITE_URL}/regions/${region.id}`,
     lastModified: now,
     changeFrequency: "daily" as const,
     priority: 0.8,

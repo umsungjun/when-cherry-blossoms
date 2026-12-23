@@ -1,14 +1,14 @@
-import { Metadata } from "next";
-
 import { Bot } from "lucide-react";
 
 import { AIChatPanel } from "@/components/chatbot/AIChatPanel";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "AI 버꼬",
+export const metadata = pageMetadata({
+  title: "AI 버꼬 벚꽃 여행지 추천",
   description:
-    "Gemma 4 31B AI가 현재 전국 벚꽃 개화 상황을 바탕으로 여행지를 추천해드려요.",
-};
+    "AI 버꼬가 현재 전국 벚꽃 개화 상황을 바탕으로 여행지를 추천해드려요.",
+  path: "/chatbot",
+});
 
 export default function ChatbotPage() {
   return (

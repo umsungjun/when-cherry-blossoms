@@ -25,11 +25,6 @@ export function formatMonthDay(info?: DateInfo): string {
   return `${info.month}월 ${info.day}일`;
 }
 
-/** 날짜 범위 안에 있는지 */
-export function isInRange(date: Date, start: Date, end: Date): boolean {
-  return date >= start && date <= end;
-}
-
 /** "오늘" 기준 날짜 반환 (테스트 시 오버라이드 가능) */
 export function getToday(): Date {
   const d = new Date();

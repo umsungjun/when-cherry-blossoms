@@ -55,18 +55,3 @@ export async function addComment(
     createdAt: serverTimestamp(),
   });
 }
-
-/** 최근 24h 댓글 수 (추천 스코어용) */
-export async function getRecentCommentCount(regionId: string): Promise<number> {
-  const since = new Date(Date.now() - 86400000);
-  const q = query(
-    commentsRef(regionId),
-    orderBy("createdAt", "desc"),
-    limit(30)
-  );
-  const snap = await getDocs(q);
-  return snap.docs.filter((d) => {
-    const ts = d.data().createdAt?.toMillis();
-    return ts && ts > since.getTime();
-  }).length;
-}

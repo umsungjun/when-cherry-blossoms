@@ -29,7 +29,7 @@ export const REGIONS: Region[] = [
         lat: 37.5443222301513,
         lng: 127.037617759165,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/01/3532301_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/01/3532301_image2_1.jpg",
       },
     ],
   },
@@ -46,14 +46,14 @@ export const REGIONS: Region[] = [
         lat: 37.2869569586225,
         lng: 127.011795743342,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/36/2613036_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/36/2613036_image2_1.jpg",
       },
       {
         name: "광교호수공원",
         lat: 37.28422019285532,
         lng: 127.06692544726018,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/60/3588560_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/60/3588560_image2_1.jpg",
       },
     ],
   },
@@ -71,14 +71,14 @@ export const REGIONS: Region[] = [
         lat: 37.872118362359785,
         lng: 127.68434170190555,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/55/3533855_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/55/3533855_image2_1.jpg",
       },
       {
         name: "소양강 스카이워크",
         lat: 37.89327760440946,
         lng: 127.72366385956643,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/15/2616515_image2_1.bmp",
+          "https://tong.visitkorea.or.kr/cms/resource/15/2616515_image2_1.bmp",
       },
     ],
   },
@@ -95,14 +95,14 @@ export const REGIONS: Region[] = [
         lat: 37.79555514873209,
         lng: 128.90233728167775,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/58/179558_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/58/179558_image2_1.jpg",
       },
       {
         name: "남산공원 벚꽃길",
         lat: 37.5524979951415,
         lng: 126.989316855952,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/05/3022205_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/05/3022205_image2_1.jpg",
       },
     ],
   },
@@ -120,14 +120,14 @@ export const REGIONS: Region[] = [
         lat: 36.3261506941347,
         lng: 127.388906821149,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/76/3350776_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/76/3350776_image2_1.jpg",
       },
       {
         name: "한밭수목원",
         lat: 36.36994889192411,
         lng: 127.38801706985069,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/76/3350776_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/76/3350776_image2_1.jpg",
       },
     ],
   },
@@ -145,14 +145,14 @@ export const REGIONS: Region[] = [
         lat: 35.8474875517327,
         lng: 127.12102461543232,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/54/3526454_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/54/3526454_image2_1.jpg",
       },
       {
         name: "전주천 벚꽃길",
         lat: 35.8855026587775,
         lng: 127.089959613353,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/97/3054097_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/97/3054097_image2_1.jpg",
       },
     ],
   },
@@ -169,14 +169,14 @@ export const REGIONS: Region[] = [
         lat: 37.62520472467372,
         lng: 126.83614193280738,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/58/3453358_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/58/3453358_image2_1.jpg",
       },
       {
         name: "광주천 벚꽃길",
         lat: 35.16830105217562,
         lng: 126.8642164724057,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/58/3453358_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/58/3453358_image2_1.jpg",
       },
     ],
   },
@@ -224,7 +224,7 @@ export const REGIONS: Region[] = [
         lat: 34.7305471491985,
         lng: 127.739927808873,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/54/3534454_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/54/3534454_image2_1.jpg",
       },
     ],
   },
@@ -248,7 +248,7 @@ export const REGIONS: Region[] = [
         lat: 37.4853616966891,
         lng: 127.017041541487,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/15/3521515_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/15/3521515_image2_1.jpg",
       },
     ],
   },
@@ -273,14 +273,14 @@ export const REGIONS: Region[] = [
         lat: 35.82721640685348,
         lng: 128.58765535374687,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/43/3338343_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/43/3338343_image2_1.jpg",
       },
       {
         name: "달성공원 벚꽃길",
         lat: 35.8740343528945,
         lng: 128.577757377213,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/60/3565160_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/60/3565160_image2_1.jpg",
       },
     ],
   },
@@ -321,7 +321,7 @@ export const REGIONS: Region[] = [
         lat: 35.5480699197143,
         lng: 129.297046216516,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/43/3422843_image2_1.png",
+          "https://tong.visitkorea.or.kr/cms/resource/43/3422843_image2_1.png",
       },
       {
         name: "작천정 벚꽃길",
@@ -345,7 +345,7 @@ export const REGIONS: Region[] = [
         lat: 35.192673787800494,
         lng: 129.0959777683683,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/33/2822333_image2_1.png",
+          "https://tong.visitkorea.or.kr/cms/resource/33/2822333_image2_1.png",
       },
       {
         name: "삼락공원 벚꽃길",
@@ -383,14 +383,14 @@ export const REGIONS: Region[] = [
         lat: 35.1592422630322,
         lng: 128.68669561412,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/04/3516504_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/04/3516504_image2_1.jpg",
       },
       {
         name: "여좌천 벚꽃길",
         lat: 35.1622297838177,
         lng: 128.660414261631,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/01/3329901_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/01/3329901_image2_1.jpg",
       },
     ],
   },
@@ -408,21 +408,21 @@ export const REGIONS: Region[] = [
         lat: 33.3937048344241,
         lng: 126.731674016969,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/69/3588469_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/69/3588469_image2_1.jpg",
       },
       {
         name: "전농로 왕벚꽃길",
         lat: 33.5044186001404,
         lng: 126.515812059181,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/66/3523366_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/66/3523366_image2_1.jpg",
       },
       {
         name: "제주대학교 벚꽃길",
         lat: 33.459339534077,
         lng: 126.55925116397,
         imageUrl:
-          "http://tong.visitkorea.or.kr/cms/resource/66/3523366_image2_1.jpg",
+          "https://tong.visitkorea.or.kr/cms/resource/66/3523366_image2_1.jpg",
       },
     ],
   },

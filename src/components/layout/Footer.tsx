@@ -8,7 +8,7 @@ export function Footer() {
         있습니다
       </p>
       <p className="text-text-dim mt-1">
-        날씨 데이터: Open-Meteo · AI: Gemini 2.0 Flash
+        날씨 데이터: Open-Meteo · AI: Gemini 2.5 Flash
       </p>
       <div className="mt-3 flex items-center justify-center gap-4">
         <a

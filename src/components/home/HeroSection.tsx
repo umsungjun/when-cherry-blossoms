@@ -1,6 +1,12 @@
+import Link from "next/link";
+
 import { MapPin } from "lucide-react";
 
-export function HeroSection() {
+interface Props {
+  year: number;
+}
+
+export function HeroSection({ year }: Props) {
   return (
     <section
       className="relative flex min-h-80 items-center justify-center overflow-hidden text-center"
@@ -274,7 +280,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto max-w-2xl px-4">
         <p className="mb-3 text-sm font-semibold text-white/75">
-          2026 전국 벚꽃 개화 예보
+          {year} 전국 벚꽃 개화 예보
         </p>
         <h1 className="mb-5 text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
           벚꽃 언제 필까?
@@ -282,13 +288,13 @@ export function HeroSection() {
         <p className="mb-8 text-lg font-medium text-white/80">
           전국 개화 예보 · 낙화 위험도 · AI 여행 추천
         </p>
-        <a
+        <Link
           href="/regions"
           className="bg-sakura-950 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-[#ff4da6] shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(255,77,166,0.3)]"
         >
           <MapPin size={15} />
           지역별 개화 보기
-        </a>
+        </Link>
       </div>
     </section>
   );

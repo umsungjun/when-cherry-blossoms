@@ -4,56 +4,23 @@ import { DevTools } from "@/components/dev/DevTools";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://when-cherry-blossoms.vercel.app"
-  ),
-  title: {
-    default: "벚꽃 언제 필까?",
-    template: "%s | 벚꽃 언제 필까?",
-  },
-  description:
-    "벚꽃 언제 피나요? 서울, 부산, 제주 등 전국 16곳 벚꽃 개화 시기와 만개 날짜를 알려드려요. 꽃비 예보, 날씨, 가볼 만한 벚꽃 명소까지 한눈에 확인하세요.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   keywords: [
     "벚꽃 언제 피나요",
     "벚꽃 언제 필까",
     "벚꽃 개화 시기",
     "벚꽃 개화일",
     "벚꽃 만개",
-    "2026 벚꽃",
     "벚꽃 명소",
     "벚꽃 축제",
-    "서울 벚꽃",
-    "부산 벚꽃",
-    "제주 벚꽃",
-    "여의도 벚꽃",
     "꽃비 예보",
-    "봄 나들이",
-    "벚꽃 구경",
-    "벚꽃 여행",
   ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "벚꽃 언제 필까?",
-    description: "전국 벚꽃 개화 시기 · 만개 날짜 · 꽃비 예보 · 벚꽃 명소 추천",
-    locale: "ko_KR",
-    type: "website",
-    images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: "언제 필까?" },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "벚꽃 언제 필까?",
-    images: ["/og-image.png"],
-  },
-  icons: { icon: "/favicon.png" },
 };
 
 export default function RootLayout({

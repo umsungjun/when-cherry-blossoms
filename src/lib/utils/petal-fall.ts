@@ -85,23 +85,6 @@ export function calculatePetalFallRisk(input: RiskInput): PetalFallRisk {
   };
 }
 
-/** 7일 예보에서 오늘(index 0) 위험도 반환 */
-export function getTodayRisk(daily: DailyForecast[]): PetalFallRisk {
-  const today = daily[0];
-  if (!today) {
-    return calculatePetalFallRisk({
-      precipitationSum: 0,
-      windspeedMax: 0,
-      windgustsMax: 0,
-    });
-  }
-  return calculatePetalFallRisk({
-    precipitationSum: today.precipitationSum,
-    windspeedMax: today.windspeedMax,
-    windgustsMax: today.windgustsMax,
-  });
-}
-
 /** 위험도 레이블 */
 export const RISK_LABEL: Record<PetalFallRisk["level"], string> = {
   low: "낮음",

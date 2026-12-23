@@ -8,10 +8,7 @@ function hasBloomData(region: Region): boolean {
 }
 
 /** 오늘 날짜 기준 개화 상태 계산 */
-export function getBloomStatus(
-  region: Region,
-  today?: Date
-): BloomStatus | "unknown" {
+function getBloomStatus(region: Region, today?: Date): BloomStatus | "unknown" {
   if (!hasBloomData(region)) return "unknown";
 
   const now = today ?? getToday();
@@ -40,7 +37,7 @@ export function getBloomStatus(
 }
 
 /** 개화 진행률 0-100 계산 */
-export function getBloomProgress(region: Region, today?: Date): number {
+function getBloomProgress(region: Region, today?: Date): number {
   if (!hasBloomData(region)) return 0;
   if (!region.bloom) return 0;
 
@@ -61,7 +58,10 @@ export function getBloomProgress(region: Region, today?: Date): number {
 
   const elapsedDays = diffDays(bloomDate, now);
   const maxPct = region.fall ? 100 : 50; // fall 없으면 50%까지만
-  const progress = Math.min(maxPct, Math.max(0, (elapsedDays / totalDays) * maxPct));
+  const progress = Math.min(
+    maxPct,
+    Math.max(0, (elapsedDays / totalDays) * maxPct)
+  );
   return Math.round(progress);
 }
 

@@ -43,7 +43,7 @@ interface KmaResponse {
   places: KmaPlaceData[];
 }
 
-export interface KmaBloomData {
+interface KmaBloomData {
   regionId: string;
   bloom?: DateInfo;
   peak?: DateInfo;
@@ -83,11 +83,12 @@ function writeKmaCacheFile(data: Record<string, KmaBloomData>) {
   }
 }
 
-/** "2026-03-24" → { month: 3, day: 24 } */
+/** "2026-03-24" → { month: 3, day: 24 }. 기상청은 새 시즌 관측 전까지 지난해 날짜를 그대로 주므로 올해 것만 쓴다 */
 function parseDateStr(dateStr: string): DateInfo | undefined {
   if (!dateStr) return undefined;
   const parts = dateStr.split("-");
   if (parts.length < 3) return undefined;
+  if (Number(parts[0]) !== new Date().getFullYear()) return undefined;
   return { month: parseInt(parts[1], 10), day: parseInt(parts[2], 10) };
 }
 
@@ -147,27 +148,29 @@ async function fetchKmaData(): Promise<Record<string, KmaBloomData>> {
     (p) => KMA_TO_REGIONS[p.obsPlace]?.length
   );
 
-  for (const place of bloomedPlaces) {
-    const regionIds = KMA_TO_REGIONS[place.obsPlace]!;
-    const detailUrl = `https://www.kma.go.kr/kma/theme/flower_photojs.jsp?treeType=1&obsPlace=${encodeURIComponent(place.obsPlace)}`;
-    try {
-      const detailRes = await fetch(detailUrl, {
-        headers: { "User-Agent": "Mozilla/5.0", Accept: "*/*" },
-      });
-      const detailText = await detailRes.text();
-      const detail = parseJsonp(detailText);
+  await Promise.all(
+    bloomedPlaces.map(async (place) => {
+      const regionIds = KMA_TO_REGIONS[place.obsPlace]!;
+      const detailUrl = `https://www.kma.go.kr/kma/theme/flower_photojs.jsp?treeType=1&obsPlace=${encodeURIComponent(place.obsPlace)}`;
+      try {
+        const detailRes = await fetch(detailUrl, {
+          headers: { "User-Agent": "Mozilla/5.0", Accept: "*/*" },
+        });
+        const detailText = await detailRes.text();
+        const detail = parseJsonp(detailText);
 
-      if (detail.flower) {
-        const bloom = parseDateStr(detail.flower.cfShotDate ?? "");
-        const peak = parseDateStr(detail.flower.ffShotDate ?? "");
-        for (const regionId of regionIds) {
-          result[regionId] = { ...result[regionId], bloom, peak };
+        if (detail.flower) {
+          const bloom = parseDateStr(detail.flower.cfShotDate ?? "");
+          const peak = parseDateStr(detail.flower.ffShotDate ?? "");
+          for (const regionId of regionIds) {
+            result[regionId] = { ...result[regionId], bloom, peak };
+          }
         }
+      } catch {
+        console.error(`KMA detail fetch failed for ${place.obsPlace}`);
       }
-    } catch {
-      console.error(`KMA detail fetch failed for ${place.obsPlace}`);
-    }
-  }
+    })
+  );
 
   return result;
 }

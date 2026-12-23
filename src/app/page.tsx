@@ -12,51 +12,30 @@ import {
   Sprout,
 } from "lucide-react";
 
+import { FaqSection } from "@/components/home/FaqSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HomeJsonLd } from "@/components/seo/JsonLd";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import {
-  getKmaBloomData,
-  getKmaConfirmedIds,
-  mergeKmaData,
-} from "@/lib/api/kma";
-import {
-  getAIPredictions,
-  mergeRegionWithPrediction,
-} from "@/lib/api/prediction";
-import { REGIONS } from "@/lib/data/regions";
-import { BLOOM_STATUS_LABEL, enrichRegion } from "@/lib/utils/bloom";
+import { getRegionForecasts } from "@/lib/api/forecast";
+import { getFaqItems } from "@/lib/data/faq";
+import { SITE_NAME, pageMetadata } from "@/lib/site";
+import { BLOOM_STATUS_LABEL } from "@/lib/utils/bloom";
 import { BloomStatus } from "@/types/region";
 
 // Vercel Cron으로 하루 1회 AI 예측 갱신 → 24시간 간격으로 재생성
 export const revalidate = 86400;
 
-export default async function HomePage() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+export const metadata = pageMetadata({
+  title: { absolute: `${SITE_NAME} 전국 벚꽃 개화 시기·만개 날짜 예보` },
+  description:
+    "벚꽃 언제 피나요? 서울, 부산, 제주 등 전국 16곳 벚꽃 개화 시기와 만개 날짜를 알려드려요. 꽃비 예보, 날씨, 가볼 만한 벚꽃 명소까지 한눈에 확인하세요.",
+  path: "/",
+});
 
-  // 기상청 실시간 개화 데이터 병합 후 상태 계산
-  const kmaData = await getKmaBloomData();
-  const mergedRegions = mergeKmaData([...REGIONS], kmaData);
-  const baseRegions = mergedRegions.map((r) => enrichRegion(r, today));
-  const kmaConfirmedIds = getKmaConfirmedIds(kmaData);
-  const { data: predictions, updatedAt } = await getAIPredictions(baseRegions, {
-    kmaConfirmedIds,
-  });
-  // KMA 날짜 유지, AI 날짜 기반 status 필드만 덮어쓰기
-  const regions = mergedRegions.map((r, i) => {
-    const pred = predictions[r.id];
-    if (!pred) return baseRegions[i];
-    const ai = enrichRegion(mergeRegionWithPrediction(r, pred), today);
-    return {
-      ...baseRegions[i],
-      status: ai.status,
-      bloomProgress: ai.bloomProgress,
-      daysUntilBloom: ai.daysUntilBloom,
-      daysUntilPeak: ai.daysUntilPeak,
-      daysUntilFall: ai.daysUntilFall,
-    };
-  });
+export default async function HomePage() {
+  const { regions, predictions, updatedAt } = await getRegionForecasts();
+  const year = new Date().getFullYear();
+  const faq = getFaqItems(year);
   const hasPredictions = Object.keys(predictions).length > 0;
 
   const stats: Record<BloomStatus | "unknown", number> = {
@@ -96,8 +75,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeJsonLd />
-      <HeroSection />
+      <HomeJsonLd faq={faq} />
+      <HeroSection year={year} />
 
       <div className="mx-auto w-full max-w-5xl space-y-10 px-6 py-10">
         {/* 전국 현황 — 표시할 데이터가 있을 때만 노출 */}
@@ -273,6 +252,8 @@ export default async function HomePage() {
             </div>
           </Link>
         </section>
+
+        <FaqSection items={faq} />
       </div>
     </>
   );

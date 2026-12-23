@@ -24,12 +24,3 @@ export interface WeatherData {
   daily: DailyForecast[];
   timezone: string;
 }
-
-export type WeatherIcon =
-  | "sunny"
-  | "cloudy"
-  | "rainy"
-  | "snowy"
-  | "foggy"
-  | "thunderstorm"
-  | "partly-cloudy";

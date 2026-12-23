@@ -6,8 +6,3 @@ export interface Comment {
   createdAt: number; // timestamp ms
   uid: string;
 }
-
-export interface CommentInput {
-  regionId: string;
-  content: string;
-}

@@ -89,7 +89,7 @@ export function RegionsClient({ regions, predictions, updatedAt }: Props) {
           전국 벚꽃 예보
         </h1>
         <p className="text-text-muted mt-1 flex items-center gap-1 text-sm">
-          2026년 기상청 예보 + AI 예측
+          기상청 예보 + AI 예측
           {updatedAt > 0 && (
             <span className="text-text-faint ml-1 inline-flex items-center gap-1 text-xs">
               <Clock size={12} />

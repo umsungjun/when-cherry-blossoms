@@ -70,7 +70,7 @@ function buildPredictionPrompt(
         `${r.id}|${r.name}|위도${r.lat}`,
         kmaLine,
         `GDD:${w.gddTotal}°C·일|최근7일평균:${w.recentAvgTemp}°C(최고${w.recentAvgTempMax}/최저${w.recentAvgTempMin})`,
-        `3월평균:${w.marchAvgTemp}°C|예보7일평균:${w.forecastAvgTemp}°C(+GDD${w.forecastGddAdd})`,
+        `3월평균:${w.marchAvgTemp === null ? "미관측" : `${w.marchAvgTemp}°C`}|예보7일평균:${w.forecastAvgTemp}°C(+GDD${w.forecastGddAdd})`,
         w.daysUntilKmaBloom !== null
           ? `기상청개화까지:${w.daysUntilKmaBloom}일`
           : `기상청개화일:미정`,

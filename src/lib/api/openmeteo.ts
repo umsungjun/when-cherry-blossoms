@@ -77,16 +77,3 @@ export function getWeatherDescription(code: number): string {
   if (code <= 99) return "뇌우";
   return "알 수 없음";
 }
-
-/** WMO 코드 → 이모지 */
-export function getWeatherEmoji(code: number): string {
-  if (code === 0) return "☀️";
-  if (code <= 2) return "⛅";
-  if (code <= 3) return "☁️";
-  if (code <= 49) return "🌫️";
-  if (code <= 67) return "🌧️";
-  if (code <= 77) return "❄️";
-  if (code <= 82) return "🌦️";
-  if (code <= 99) return "⛈️";
-  return "🌡️";
-}

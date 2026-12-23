@@ -3,18 +3,9 @@ import { notFound } from "next/navigation";
 
 import { RegionDetailClient } from "@/components/regions/RegionDetailClient";
 import { BreadcrumbJsonLd, RegionJsonLd } from "@/components/seo/JsonLd";
-import {
-  getKmaBloomData,
-  getKmaConfirmedIds,
-  mergeKmaData,
-} from "@/lib/api/kma";
-import {
-  getAIPredictions,
-  mergeRegionWithPrediction,
-} from "@/lib/api/prediction";
+import { getRegionForecasts } from "@/lib/api/forecast";
 import { REGIONS, getRegionById } from "@/lib/data/regions";
-import { enrichRegion } from "@/lib/utils/bloom";
-import { formatMonthDay } from "@/lib/utils/date";
+import { pageMetadata } from "@/lib/site";
 
 interface Props {
   params: Promise<{ regionId: string }>;
@@ -32,70 +23,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const region = getRegionById(regionId);
   if (!region) return {};
 
-  const bloomStr = region.bloom
-    ? `개화일 ${formatMonthDay(region.bloom)}, `
-    : "";
-  const peakStr = region.peak ? `만개일 ${formatMonthDay(region.peak)}. ` : "";
+  const spots = region.famousSpots.map((spot) => spot.name).join(", ");
 
-  return {
-    title: `${region.name} 벚꽃 개화 시기`,
-    description: `${region.name} 벚꽃 ${bloomStr}${peakStr}낙화 위험도와 현장 이야기를 확인하세요.`,
-    alternates: {
-      canonical: `/regions/${regionId}`,
-    },
-  };
+  return pageMetadata({
+    title: `${region.name} 벚꽃 개화 시기·명소`,
+    description: `${region.name} 벚꽃 개화 시기와 만개 날짜, 낙화 위험도를 확인하세요. ${spots} 등 벚꽃 명소와 주변 날씨도 함께 볼 수 있습니다.`,
+    path: `/regions/${regionId}`,
+  });
 }
 
 export default async function RegionDetailPage({ params }: Props) {
   const { regionId } = await params;
-  const baseRegion = getRegionById(regionId);
-  if (!baseRegion) notFound();
+  if (!getRegionById(regionId)) notFound();
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // 기상청 개화 데이터 병합
-  const kmaData = await getKmaBloomData();
-  const [region] = mergeKmaData([baseRegion], kmaData);
-  const baseEnriched = enrichRegion(region, today);
-
-  // AI 낙화 예측 (기상청은 낙화 미제공) → AI 날짜로 status 재계산
-  const kmaConfirmedIds = getKmaConfirmedIds(kmaData);
-  const { data: predictions } = await getAIPredictions([baseEnriched], {
-    kmaConfirmedIds,
-  });
-  const pred = predictions[regionId];
-  let enriched = baseEnriched;
-  if (pred) {
-    const ai = enrichRegion(mergeRegionWithPrediction(region, pred), today);
-    enriched = {
-      ...baseEnriched,
-      status: ai.status,
-      bloomProgress: ai.bloomProgress,
-      daysUntilBloom: ai.daysUntilBloom,
-      daysUntilPeak: ai.daysUntilPeak,
-      daysUntilFall: ai.daysUntilFall,
-    };
-  }
-  const aiFall = pred?.fall;
+  const { regions, predictions } = await getRegionForecasts();
+  const region = regions.find((r) => r.id === regionId)!;
 
   return (
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "홈", url: "https://when-cherry-blossoms.vercel.app" },
-          {
-            name: "전국 개화 현황",
-            url: "https://when-cherry-blossoms.vercel.app/regions",
-          },
-          {
-            name: `${region.name} 벚꽃`,
-            url: `https://when-cherry-blossoms.vercel.app/regions/${region.id}`,
-          },
+          { name: "홈", path: "" },
+          { name: "전국 개화 현황", path: "/regions" },
+          { name: `${region.name} 벚꽃`, path: `/regions/${region.id}` },
         ]}
       />
-      <RegionJsonLd regionId={region.id} />
-      <RegionDetailClient region={enriched} aiFall={aiFall} />
+      <RegionJsonLd region={region} />
+      <RegionDetailClient
+        region={region}
+        aiFall={predictions[region.id]?.fall}
+      />
     </>
   );
 }

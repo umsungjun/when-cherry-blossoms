@@ -31,6 +31,10 @@ RegionWithStatus (status, bloomProgress, daysUntil* 런타임 계산)
 
 `Region`(정적 DateInfo)을 `RegionWithStatus`(런타임 상태)로 변환하는 `enrichRegion()`이 데이터 흐름의 핵심. 직접 상태를 계산하지 말고 항상 이 함수를 사용할 것.
 
+페이지와 cron은 `getRegionForecasts()`(`src/lib/api/forecast.ts`) 하나로 기상청 날짜와 AI 예측을 합친 결과를 받는다. 페이지에서 `getKmaBloomData()`·`getAIPredictions()`를 따로 부르지 말 것.
+
+기상청은 새 시즌 관측을 시작하기 전까지 지난해 개화일을 그대로 준다. `kma.ts`가 올해가 아닌 날짜를 버리므로 1월부터 새 관측 전까지는 AI 예측만 표시된다.
+
 ### 페이지 구조
 
 - `/` — 서버 컴포넌트. AI 예측 fetch + 기상청 vs AI 비교 카드 그리드
@@ -38,12 +42,16 @@ RegionWithStatus (status, bloomProgress, daysUntil* 런타임 계산)
 - `/regions/[regionId]` — 상세 페이지 (날씨, 타임라인, 댓글, 추천명소 이미지)
 - `/chatbot` — AI 버꼬 채팅 UI
 
+### SEO
+
+- 주소와 사이트 이름은 `src/lib/site.ts`의 `SITE_URL`·`SITE_NAME`만 쓴다
+- 페이지 메타데이터는 `pageMetadata()`로 만든다. 루트 레이아웃에 canonical이나 openGraph를 두면 하위 페이지가 홈 값을 물려받는다
+- 홈의 자주 묻는 질문은 `src/lib/data/faq.ts` 한 곳에서 화면과 FAQPage 구조화 데이터에 함께 쓴다
+
 ### API 라우트
 
 - `POST /api/chat` — Gemma 4 31B 유저 대화 (시스템 프롬프트에 현재 개화 현황 주입)
 - `GET /api/weather?lat=X&lng=Y` — Open-Meteo 7일 예보 + 낙화 위험도
-- `GET /api/bloom-status` — 전국 개화 상태
-- `GET /api/recommendation` — 날씨 기반 방문 추천 (scoreRegion 알고리즘)
 - `GET /api/cron/update-predictions` — Vercel Cron 전용. `CRON_SECRET` 인증 필요, `forceRefresh`로 AI 예측 갱신
 
 ## AI 모델 사용 정책

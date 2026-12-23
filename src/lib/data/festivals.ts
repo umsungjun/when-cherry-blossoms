@@ -1,4 +1,4 @@
-export interface Festival {
+interface Festival {
   id: string;
   name: string;
   regionId: string;
@@ -10,7 +10,7 @@ export interface Festival {
   website?: string;
 }
 
-export const FESTIVALS: Festival[] = [
+const FESTIVALS: Festival[] = [
   {
     id: "jinhae-gunhangje",
     name: "진해 군항제",
@@ -142,18 +142,6 @@ export const FESTIVALS: Festival[] = [
 /** regionId로 해당 지역 축제 필터링 */
 export function getFestivalsByRegion(regionId: string): Festival[] {
   return FESTIVALS.filter((f) => f.regionId === regionId);
-}
-
-/** 오늘 기준 진행 중이거나 다가오는 축제 (30일 이내) */
-export function getUpcomingFestivals(today: Date = new Date()): Festival[] {
-  const limit = new Date(today);
-  limit.setDate(limit.getDate() + 30);
-
-  return FESTIVALS.filter((f) => {
-    const end = new Date(f.endDate);
-    const start = new Date(f.startDate);
-    return end >= today && start <= limit;
-  }).sort((a, b) => a.startDate.localeCompare(b.startDate));
 }
 
 /** 축제 날짜 포맷 "3월 28일 ~ 4월 6일" */

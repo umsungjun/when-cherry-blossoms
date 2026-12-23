@@ -25,8 +25,8 @@ export interface RegionWeatherAnalysis {
   recentAvgTempMax: number;
   /** 최근 7일 최저기온 평균 (°C) */
   recentAvgTempMin: number;
-  /** 3월 평균기온 (°C) */
-  marchAvgTemp: number;
+  /** 3월 평균기온 (°C). 3월 관측값이 없으면 null */
+  marchAvgTemp: number | null;
   /** 향후 7일 예보 평균기온 (°C) */
   forecastAvgTemp: number;
   /** 향후 7일 예보로 추가될 예상 GDD */
@@ -111,7 +111,7 @@ function calcGDD(temps: number[]): number {
  * - 2월 1일~어제까지 과거 기온 (Open-Meteo Archive)
  * - 오늘~7일 후 예보 기온 (Open-Meteo Forecast)
  */
-export async function analyzeRegionWeather(
+async function analyzeRegionWeather(
   regionId: string,
   regionName: string,
   lat: number,
@@ -122,8 +122,12 @@ export async function analyzeRegionWeather(
   const today = new Date();
   const year = today.getFullYear();
 
-  // 과거 데이터 범위: 2월 1일 ~ 어제
-  const startDate = `${year}-02-01`;
+  // 1월에는 2월 1일이 아직 오지 않아 시작일이 종료일보다 늦어지고 API 가 400 을 준다. 최근 7일은 항상 받는다
+  const gddStartDate = `${year}-02-01`;
+  const weekAgo = new Date(today);
+  weekAgo.setDate(weekAgo.getDate() - 7);
+  const weekAgoDate = weekAgo.toISOString().slice(0, 10);
+  const startDate = weekAgoDate < gddStartDate ? weekAgoDate : gddStartDate;
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
   const endDate = yesterday.toISOString().slice(0, 10);
@@ -134,7 +138,10 @@ export async function analyzeRegionWeather(
   ]);
 
   // 적산온도 계산
-  const gddTotal = Math.round(calcGDD(hist.tempMeans) * 10) / 10;
+  const gddTemps = hist.tempMeans.filter(
+    (_, i) => hist.dates[i] >= gddStartDate
+  );
+  const gddTotal = Math.round(calcGDD(gddTemps) * 10) / 10;
 
   // 최근 7일 평균기온
   const last7 = hist.tempMeans.slice(-7);
@@ -158,7 +165,7 @@ export async function analyzeRegionWeather(
       ? Math.round(
           (marchTemps.reduce((a, b) => a + b, 0) / marchTemps.length) * 10
         ) / 10
-      : 0;
+      : null;
 
   // 예보 기반 추가 GDD
   const forecastAvgTemp =

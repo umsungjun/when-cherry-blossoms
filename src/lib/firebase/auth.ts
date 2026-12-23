@@ -30,8 +30,3 @@ export function getNickname(): string | null {
 export function setNickname(nickname: string): void {
   localStorage.setItem(NICKNAME_KEY, nickname);
 }
-
-export function getStoredUid(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(UID_KEY);
-}
